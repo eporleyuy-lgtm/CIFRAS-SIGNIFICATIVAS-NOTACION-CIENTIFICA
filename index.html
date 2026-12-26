@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cifras significativas y notación científica · Física</title>
+<style>
+:root{--bg:#e7efe9;--surface:#fff;--alt:#f4f8f5;--ink:#0f1f17;--muted:#465c50;--line:#c9dbd0;--cad:#143d2b;--cad-grid:rgba(167,243,208,.13);--accent:#15803d;--accent-ink:#fff;--soft:#dcfce7;--bad:#b3261e;--bad-bg:#fdeceb;--warn:#8a5300;--warn-bg:#fef3c7;--paper:#fffef8;--rule:#d5e3ee;--margin:#e58f8a;color-scheme:light}
+body.dark{--bg:#08120d;--surface:#101f18;--alt:#172b21;--ink:#f0fdf4;--muted:#a3c0b0;--line:#2b483a;--cad:#092418;--accent:#34d399;--accent-ink:#06281a;--soft:#143d2b;--bad:#ff9d95;--bad-bg:#3a1917;--warn:#fcd34d;--warn-bg:#35290c;--paper:#14221c;--rule:#24382f;--margin:#8a4a47;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+@media(min-width:1000px) and (min-height:640px){html{font-size:20px}}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1:focus,h2:focus{outline:none}
+sup{font-size:.68em;line-height:0;vertical-align:.52em}
+.m{white-space:nowrap}
+.top{display:flex;align-items:center;gap:.5rem;background:var(--surface);border-bottom:1px solid var(--line);padding:.4rem max(.7rem,env(safe-area-inset-left));flex:none}
+.top .t{flex:1;min-width:0;line-height:1.2}
+.top .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.top .t small{display:none;color:var(--muted);font-size:.72rem}
+.tb{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--alt);border-radius:10px;padding:0 .65rem;font-size:.85rem;font-weight:650;white-space:nowrap}
+.tb .w,.top .la{display:none}
+@media(min-width:760px){.top .t small{display:block}.tb .w,.top .la{display:inline}.top .co{display:none}}
+main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.slide{display:none;max-width:900px;margin:0 auto;padding:1.1rem 1rem 2rem}
+.slide.on{display:block}
+@media(min-width:760px){.slide{padding:1.8rem 1.6rem 2.4rem}}
+.tema{color:var(--accent);font-weight:700;font-size:.85rem;margin-bottom:.15rem}
+h2{font-size:clamp(1.45rem,1.1rem + 1.9vw,2.1rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:.8rem;text-wrap:balance}
+h3{font-size:1.08rem;line-height:1.3;margin-bottom:.35rem}
+.slide p,.slide li{max-width:68ch}
+.slide p+p,.slide p+ul,.slide ul+p{margin-top:.6rem}
+ul,ol{padding-left:1.25rem}li+li{margin-top:.4rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-top:.9rem}
+.idea{background:var(--soft);border-radius:14px;padding:.9rem 1rem;margin-top:.9rem}
+.idea>b:first-child,.ojo>b:first-child{display:block}
+.ojo{background:var(--warn-bg);border-radius:14px;padding:.9rem 1rem;margin-top:.9rem}
+.ojo>b:first-child{color:var(--warn)}
+.two{display:grid;gap:.9rem;margin-top:.9rem}.two>*{margin-top:0!important}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+/* cifras marcadas */
+.s{font-weight:800;color:var(--accent);border-bottom:3px solid var(--accent)}
+.z{color:var(--muted);border-bottom:3px dotted var(--line);opacity:.85}
+.big{font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1.5}
+.rules{list-style:none;padding:0;margin-top:.9rem;display:grid;gap:.6rem}
+.rules li{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.75rem 1rem;display:grid;grid-template-columns:5.4rem minmax(0,1fr);gap:.8rem;align-items:center}
+.rules .n{font-size:1.2rem;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rules.txt .n{font-size:1rem;font-weight:700;color:var(--accent);white-space:normal;text-align:left}
+@media(max-width:350px){.rules li{grid-template-columns:minmax(0,1fr);gap:.2rem}.rules .n{text-align:left}}
+.leg{font-size:.88rem;color:var(--muted);margin-top:.7rem}
+/* cuaderno */
+.note{--lh:1.9rem;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 2.1rem,var(--margin) 2.1rem,var(--margin) calc(2.1rem + 1.5px),transparent calc(2.1rem + 1.5px)),repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px) var(--lh));border:1px solid var(--line);border-radius:6px 14px 14px 6px;padding:var(--lh) .9rem var(--lh) 2.8rem;line-height:var(--lh);margin-top:.9rem;box-shadow:0 8px 18px -8px rgba(15,35,24,.25)}
+.note *{line-height:inherit}.note p,.note h3{margin:0!important}
+.note h3{font-size:1rem}
+.note .r{font-weight:800;color:var(--accent)}
+.note sup{line-height:0}
+table.col{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1.1rem}
+table.col td{padding:0;text-align:center;min-width:.78em;height:var(--lh)}
+table.col td.u{padding-left:.5em;text-align:left}
+table.col tr.sum td{box-shadow:inset 0 2px 0 var(--ink)}
+table.col .q{color:var(--bad);font-weight:700}
+table.col .cut{border-right:2px dashed var(--bad)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-top:.9rem;padding:.2rem 1rem}
+summary{cursor:pointer;font-weight:700;padding:.65rem 0;min-height:44px}
+details>:last-child{padding-bottom:.7rem}
+.try{margin-top:1rem}
+/* tablas */
+.tw{overflow-x:auto;margin-top:.9rem}
+table.t{border-collapse:collapse;width:100%;background:var(--surface);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{background:var(--alt);font-size:.88rem}.t tr:last-child td{border:0}
+/* portada */
+.cover{background-color:var(--cad);background-image:linear-gradient(var(--cad-grid) 1px,transparent 1px),linear-gradient(90deg,var(--cad-grid) 1px,transparent 1px);background-size:24px 24px;color:#ecfdf5;border-radius:18px;padding:1.5rem 1.1rem}
+.cover h1{font-size:clamp(1.85rem,1.2rem + 3.4vw,3.1rem);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.cover .meta{color:#bfe8d1;font-size:.88rem;margin-top:.7rem}
+.cover .cmp{margin-top:1.3rem;font-variant-numeric:tabular-nums}
+.cover .cmp>span{display:block;color:#bfe8d1;font-size:.9rem}
+.cover .cmp b{display:block;font-size:clamp(1.05rem,.6rem + 2.4vw,1.7rem);font-weight:600}
+.cover .cmp b.hi{font-size:clamp(1.8rem,1.2rem + 3vw,2.8rem);font-weight:800;color:#a7f3d0;line-height:1.35}
+@media(min-width:760px){.cover{padding:2.2rem}}
+.ruta{list-style:none;padding:0;margin-top:.9rem;display:grid;gap:.5rem}
+.ruta li{margin:0;max-width:none}
+@media(min-width:760px){.ruta{grid-template-columns:1fr 1fr}}
+.go{width:100%;text-align:left;min-height:48px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.55rem .9rem;display:flex;align-items:center;gap:.7rem;font-weight:650;line-height:1.25}
+.go .k{color:var(--accent);font-weight:800}.go .pt{margin-left:auto;color:var(--accent);font-size:.85rem;font-weight:700;white-space:nowrap}
+.go:hover,.op:hover:enabled{border-color:var(--accent)}
+.go[aria-current]{background:var(--soft);border-color:var(--accent)}
+.go.sub{font-weight:450;padding-left:2.1rem;min-height:44px}
+/* regla graduada */
+.regla{position:relative;margin-top:.4rem}.regla svg{display:block;width:100%;height:auto}
+.regla .nums{position:relative;height:1.5rem;font-size:.9rem;font-variant-numeric:tabular-nums}
+.regla .nums span{position:absolute;transform:translateX(-50%)}
+.lcds{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.lcds div{flex:1 1 8.4rem;background:#1c2b24;color:#ecfdf5;border-radius:14px;padding:.55rem .6rem .6rem;text-align:center}
+.lcds span{display:block;font-size:.88rem}.lcds b{display:block;margin-top:.35rem;background:#dfe8d8;color:#14202b;border-radius:8px;padding:.3rem;font-size:1.35rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prob{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:1rem;align-items:center}
+.pb{position:relative;padding-left:2rem}.pb svg{display:block;width:100%;height:auto}.pb span{position:absolute;left:0;transform:translateY(-50%);font-size:.9rem;font-variant-numeric:tabular-nums}
+/* explorador */
+.exp{text-align:center}.exp .val{font-size:clamp(1.3rem,1rem + 2.6vw,2.2rem);font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);min-height:2.6rem;overflow-wrap:anywhere}
+.exp .pot{font-size:1.6rem;margin:.2rem 0 .8rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}.exp .row{justify-content:center}
+.btn{min-height:46px;border-radius:12px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);padding:.5rem 1.05rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.partes{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;text-align:center;gap:0 .5rem;font-size:clamp(2rem,1.4rem + 3vw,3.2rem);font-weight:800;line-height:1.2}
+.partes small{font-size:.85rem;font-weight:500;line-height:1.3;color:var(--muted)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}.par .btn{padding:.5rem .3rem}
+/* cuestionario */
+.quiz .pr{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;font-weight:650;margin-bottom:.4rem}
+.quiz .q{font-size:1.12rem;font-weight:650;line-height:1.4;max-width:60ch}
+.ops{display:grid;gap:.55rem;margin-top:.9rem}
+.op{min-height:50px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:.6rem .9rem;line-height:1.4}
+.op:disabled{cursor:default}
+.op.ok{border-color:var(--accent);background:var(--soft);font-weight:700}
+.op.no{border-color:var(--bad);background:var(--bad-bg)}
+.op.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--soft)}
+.fb{border-radius:12px;padding:.75rem 1rem;margin-top:.8rem}.fb.ok{background:var(--soft)}.fb.no{background:var(--bad-bg)}
+.nota{font-size:2.6rem;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.rev{margin-top:.6rem}.rev li{margin-top:.8rem}.rev .mal{color:var(--bad)}
+/* barra inferior */
+.nav{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem;background:var(--surface);border-top:1px solid var(--line);padding:.45rem .7rem calc(.45rem + env(safe-area-inset-bottom));position:relative}
+.nav .bar{position:absolute;top:-2px;left:0;height:3px;background:var(--accent);transition:width .2s}
+.nav .btn:last-of-type{justify-self:end}.nav .btn{justify-self:start;min-width:7rem}
+.nav span{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);white-space:nowrap}
+dialog{border:0;border-radius:16px;background:var(--surface);color:var(--ink);width:min(760px,calc(100vw - 1.2rem));max-height:calc(100dvh - 1.2rem);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(5,18,12,.6)}
+.dh{position:sticky;top:0;background:var(--surface);display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1rem;border-bottom:1px solid var(--line);z-index:1}
+.dh h2{font-size:1.15rem;margin:0}.db{padding:1rem}
+.guia h3{margin-top:1.3rem}.guia p,.guia li{max-width:70ch}.guia p{margin-top:.55rem}.guia ul{margin-top:.5rem}
+#idx .db{display:grid;gap:.4rem}
+.lic{font-size:.82rem;color:var(--muted);margin-top:1.2rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{height:auto;display:block;overflow:visible}.top,.nav{display:none}main{overflow:visible}.slide{display:block;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+<button class="tb" id="bidx" aria-label="Abrir índice">☰<span class="w"> Índice</span></button>
+<div class="t"><b><span class="la">Cifras significativas y notación científica</span><span class="co">Cifras y notación</span></b><small>Física · Educación Media Superior · Liceo IPOLL · Prof. Ernesto Medeiros</small></div>
+<button class="tb" id="btema"></button>
+<button class="tb" id="bguia" aria-label="Guía docente">📘<span class="w"> Guía docente</span></button>
+</header>
+<main>
+<section class="slide" id="inicio" data-t="Inicio">
+<div class="cover"><h1>Cifras significativas y notación científica</h1>
+<p class="meta">Física · Educación Media Superior · Liceo IPOLL · Prof. Ernesto Medeiros</p>
+<div class="cmp"><span>Células de una persona adulta, aproximadamente</span><b>30 000 000 000 000</b><span style="margin-top:.7rem">El mismo número, en notación científica</span><b class="hi"><span class="m">3,0 × 10<sup>13</sup></span></b></div></div>
+<p style="margin-top:1rem">Cada tema empieza con una situación que conocés: medir la masa de tu gato, empujar un carrito, llenar de fotos el celular. De ahí sale la regla, después copiás un ejemplo en el cuaderno y respondés un cuestionario corto.</p>
+<ol class="ruta">
+<li><button class="go" data-ir="cifras"><span class="k">1</span>Cifras significativas</button></li>
+<li><button class="go" data-ir="suma"><span class="k">2</span>Suma y resta</button></li>
+<li><button class="go" data-ir="producto"><span class="k">3</span>Multiplicación y división</button></li>
+<li><button class="go" data-ir="potencias"><span class="k">4</span>Potencias de base 10</button></li>
+<li><button class="go" data-ir="notacion"><span class="k">5</span>Notación científica</button></li>
+<li><button class="go" data-ir="evaluacion"><span class="k">✓</span>Evaluación general</button></li>
+</ol></section>
+
+<section class="slide" id="cifras" data-t="1. Cifras significativas">
+<p class="tema">Tema 1 · Cifras significativas</p><h2>Una manzana en tres balanzas</h2>
+<p>Determinamos la masa de la misma manzana en tres lugares y anotamos lo que muestra cada balanza.</p>
+<div class="lcds"><div><span>En la feria</span><b>0,18 kg</b></div><div><span>En la cocina</span><b>182 g</b></div><div><span>En el laboratorio</span><b>182,4 g</b></div></div>
+<div class="box"><h3>¿Cuál sabe más sobre la manzana?</h3><p>La manzana no cambió, pero cada balanza llega hasta un lugar distinto. La de la feria da 2 cifras; la de la cocina, 3; la del laboratorio, 4.</p></div>
+<div class="idea"><b>Idea clave</b>Las cifras significativas son las que el instrumento realmente nos informa. Cuantas más tiene una medida, más detalle conocemos.</div>
+<p class="leg">En las balanzas leemos la <b>masa</b>, en kg o en g. El <b>peso</b> es otra magnitud: es una fuerza y se mide en Newton.</p>
+</section>
+
+<section class="slide" id="dudosa" data-t="La última cifra" data-sub="1">
+<p class="tema">Tema 1 · Cifras significativas</p><h2>La última cifra es la dudosa</h2>
+<p>En el laboratorio medimos agua con una probeta. Cada rayita vale 1 mL.</p>
+<div class="box prob"><div class="pb"><svg viewBox="0 0 90 250" role="img" aria-label="Probeta graduada. El agua llega a la mitad entre las rayas de 43 y 44 mililitros."><path d="M14 160.0H76V250H14z" fill="#38bdf8" opacity=".45"/><path d="M14 0V250M76 0V250" stroke="var(--ink)" stroke-width="3"/><g stroke="var(--ink)" stroke-width="2"><path d="M14 230h40"/><path d="M14 210h22"/><path d="M14 190h22"/><path d="M14 170h22"/><path d="M14 150h22"/><path d="M14 130h40"/><path d="M14 110h22"/><path d="M14 90h22"/><path d="M14 70h22"/><path d="M14 50h22"/><path d="M14 30h40"/></g><path d="M4 160.0H88" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 4"/></svg><span style="top:92.0%">40</span><span style="top:52.0%">45</span><span style="top:12.0%">50</span></div><div><h3>Lo que leemos</h3><p class="big"><span class="s">43,5</span> mL</p><p>El 4 y el 3 son seguros: el agua pasó la raya de 43 y no llegó a la de 44. El 5 lo estimamos a ojo.</p></div></div>
+<div class="idea"><b>Idea clave</b>Contamos todas las cifras seguras y <b>una sola dudosa</b>, la última. Esta medida tiene 3 cifras significativas.</div>
+<p class="leg">En un instrumento digital no estimás nada: la dudosa es la última cifra que muestra la pantalla.</p>
+</section>
+
+<section class="slide" id="contar" data-t="Cómo contarlas" data-sub="1">
+<p class="tema">Tema 1 · Cifras significativas</p><h2>Cómo contarlas</h2>
+<ul class="rules">
+<li><span class="n"><span class="s">23,7</span></span><span><b>23,7 °C en el salón.</b> Las cifras distintas de cero siempre cuentan. Son 3.</span></li>
+<li><span class="n"><span class="s">20,05</span></span><span><b>20,05 s en una carrera.</b> Los ceros entre otras cifras cuentan. Son 4.</span></li>
+<li><span class="n"><span class="z">0,00</span><span class="s">82</span></span><span><b>0,0082 kg de azúcar.</b> Los ceros a la izquierda no cuentan: solo ubican la coma. Son 2.</span></li>
+<li><span class="n"><span class="s">4,50</span></span><span><b>4,50 kg de una sandía.</b> Los ceros finales a la derecha de la coma cuentan: la balanza los midió. Son 3.</span></li>
+</ul>
+<p class="leg"><span class="s">Subrayado verde</span>: cuenta. <span class="z">Línea de puntos</span>: no cuenta.</p>
+<div class="ojo"><b>Un caso dudoso</b>Si un auto tiene una masa de 1500 kg, no se sabe si los dos ceros se midieron o solo completan el número. La notación científica resuelve esa duda, y la vas a ver en el tema 5.</div>
+</section>
+
+<section class="slide" id="redondeo" data-t="Redondear" data-sub="1">
+<p class="tema">Tema 1 · Cifras significativas</p><h2>Cómo redondear</h2>
+<p>La computadora de un auto calcula su consumo cada 100 km y muestra cifras de más. Para quedarte con menos, mirá solo la <b>primera cifra que vas a descartar</b>.</p>
+<div class="two"><div class="box"><h3>Si es 0; 1; 2; 3 o 4</h3><p>La última cifra que queda no cambia.</p><p class="big"><span class="s">6,3</span><span class="z">28</span> L → 6,3 L</p></div>
+<div class="box"><h3>Si es 5; 6; 7; 8 o 9</h3><p>A la última cifra que queda se le suma 1.</p><p class="big"><span class="s">6,3</span><span class="z">71</span> L → 6,4 L</p></div></div>
+<div class="ojo"><b>Redondeá una sola vez</b>Hacelo al final del cálculo. Si redondeás de a pasos podés llegar a otro número: 7,846 a dos cifras es 7,8, y no 7,9.</div>
+</section>
+
+<section class="slide" id="ejemplo1" data-t="Ejemplo para el cuaderno" data-sub="1">
+<p class="tema">Tema 1 · Cifras significativas</p><h2>Ejemplo para copiar al cuaderno</h2>
+<div class="note"><h3>Una balanza marca 0,02060 kg de sal. ¿Cuántas cifras significativas tiene?</h3>
+<p>1) Tacho los ceros de la izquierda: <span class="z">0,0</span><span class="s">2060</span></p>
+<p>2) Cuento lo que queda: 2; 0; 6; 0</p>
+<p class="r">Tiene 4 cifras significativas.</p>
+<p>&nbsp;</p>
+<h3>Redondear 0,02063 kg a 3 cifras</h3>
+<p>1) Me quedo con tres: <span class="z">0,0</span><span class="s">206</span></p>
+<p>2) La primera que descarto es 3, menor que 5.</p>
+<p class="r">Queda 0,0206 kg.</p></div>
+<details class="try"><summary>Ahora vos: la masa de un pan es 0,30478 kg. Redondeá a 3 cifras</summary><p>Las tres primeras son 3; 0 y 4. La primera que se descarta es 7, así que el 4 pasa a 5. Queda <b>0,305 kg</b>.</p></details>
+</section>
+
+<section class="slide" id="quiz1" data-t="Cuestionario 1" data-sub="1" data-p="q1">
+<p class="tema">Tema 1 · Cifras significativas</p><h2>¿Se entendió?</h2><div class="quiz" data-tema="1"></div></section>
+
+<section class="slide" id="suma" data-t="2. Suma y resta">
+<p class="tema">Tema 2 · Suma y resta</p><h2>¿La balanza del baño nota tu celular?</h2>
+<p>Determinás tu masa con la balanza del baño y la del celular con la de la cocina. ¿Cuál es la masa total?</p>
+<div class="lcds"><div><span>Vos</span><b>62,4 kg</b></div><div><span>El celular</span><b>0,213 kg</b></div></div>
+<div class="box" style="--lh:2rem"><table class="col"><tr ><td class=""></td><td class="">6</td><td class="">2</td><td class="">,</td><td class="cut">4</td><td class="q ">?</td><td class="q ">?</td><td class="u">kg</td></tr><tr ><td class="">+</td><td class=""></td><td class="">0</td><td class="">,</td><td class="cut">2</td><td class="">1</td><td class="">3</td><td class="u">kg</td></tr><tr class="sum"><td class=""></td><td class="">6</td><td class="">2</td><td class="">,</td><td class="cut">6</td><td class="q ">?</td><td class="q ">?</td><td class="u">kg</td></tr></table><p style="margin-top:.7rem">La balanza del baño no informa los gramos. Donde hay «?» no hay un cero: hay algo que no sabemos. Por eso el total llega solo hasta los décimos: <b><span class="m">62,6 kg</span></b>.</p></div>
+<div class="idea"><b>Regla para sumar y restar</b>El resultado lleva tantos <b>decimales</b> como el dato que tiene menos decimales.</div>
+<p class="leg">Primero se hace la cuenta completa y después se redondea. Todas las medidas tienen que estar en la misma unidad.</p>
+</section>
+
+<section class="slide" id="ejemplo2" data-t="Ejemplo para el cuaderno" data-sub="1">
+<p class="tema">Tema 2 · Suma y resta</p><h2>Ejemplo para copiar al cuaderno</h2>
+<div class="note"><h3>Jugo para compartir</h3>
+<p>Mezclo 1,25 L de agua; 0,5 L de naranja y 0,075 L de limón.</p>
+<table class="col"><tr ><td class=""></td><td class="">1</td><td class="">,</td><td class="cut">2</td><td class="">5</td><td class=""></td><td class="u">L</td></tr><tr ><td class=""></td><td class="">0</td><td class="">,</td><td class="cut">5</td><td class=""></td><td class=""></td><td class="u">L</td></tr><tr ><td class="">+</td><td class="">0</td><td class="">,</td><td class="cut">0</td><td class="">7</td><td class="">5</td><td class="u">L</td></tr><tr class="sum"><td class=""></td><td class="">1</td><td class="">,</td><td class="cut">8</td><td class="">2</td><td class="">5</td><td class="u">L</td></tr></table>
+<p>El dato con menos decimales es 0,5 (uno).</p>
+<p class="r">Resultado: 1,8 L</p>
+<p>&nbsp;</p>
+<h3>¿Cuál es la masa del gato?</h3>
+<p>Yo con el gato en brazos: 66,4 kg</p>
+<p>Yo sin el gato: 62,4 kg</p>
+<p>66,4 − 62,4 = 4 → va con un decimal</p>
+<p class="r">Resultado: 4,0 kg</p></div>
+<div class="ojo"><b>El cero de 4,0 se escribe</b>La calculadora muestra 4, pero la balanza midió hasta los décimos de kilogramo.</div>
+<details class="try"><summary>Ahora vos: tenías 38,6 °C de fiebre y bajó a 37,12 °C. ¿Cuánto bajó?</summary><p>La cuenta da 1,48 °C. El dato con menos decimales es 38,6, así que va un decimal: <b>1,5 °C</b>.</p></details>
+</section>
+
+<section class="slide" id="quiz2" data-t="Cuestionario 2" data-sub="1" data-p="q2">
+<p class="tema">Tema 2 · Suma y resta</p><h2>¿Se entendió?</h2><div class="quiz" data-tema="2"></div></section>
+
+<section class="slide" id="producto" data-t="3. Multiplicación y división">
+<p class="tema">Tema 3 · Multiplicación y división</p><h2>¿Qué fuerza neta mueve al carrito?</h2>
+<p>Empujás un carrito del supermercado y se acelera. En quinto viste cómo calcular la fuerza neta: masa por aceleración, <b><span class="m">F = m · a</span></b>.</p>
+<div class="lcds"><div><span>Masa</span><b>14,5 kg</b></div><div><span>Aceleración</span><b>0,25 m/s<sup>2</sup></b></div><div><span>En la calculadora</span><b>3,625 N</b></div></div>
+<div class="box"><h3>¿Creemos en todas esas cifras?</h3><p>El 5 de 0,25 es dudoso. Pudo ser 0,24 o 0,26:</p>
+<div class="tw"><table class="t"><tr><th>Aceleración</th><th>Fuerza neta</th></tr><tr><td>0,24 m/s<sup>2</sup></td><td>3,48 N</td></tr><tr><td><b>0,25 m/s<sup>2</sup></b></td><td><b>3,625 N</b></td></tr><tr><td>0,26 m/s<sup>2</sup></td><td>3,77 N</td></tr></table></div>
+<p style="margin-top:.7rem">El 3 se mantiene y la cifra siguiente ya cambia. Las demás no informan nada. Escribimos 2 cifras: <b><span class="m">3,6 N</span></b>.</p></div>
+</section>
+
+<section class="slide" id="reglaprod" data-t="La regla" data-sub="1">
+<p class="tema">Tema 3 · Multiplicación y división</p><h2>Mandan las cifras significativas</h2>
+<div class="idea" style="margin-top:0"><b>Regla para multiplicar y dividir</b>El resultado lleva tantas <b>cifras significativas</b> como el dato que tiene menos.</div>
+<div class="box"><h3>La fuerza neta sobre el carrito</h3><p class="big"><span class="s">14,5</span> × <span class="z">0,</span><span class="s">25</span> = <span class="s">3,6</span><span class="z">25</span></p><p>El primer dato tiene 3 cifras y el segundo 2. El resultado va con 2.</p></div>
+<div class="tw"><table class="t"><tr><th>Operación</th><th>Qué cuento en los datos</th></tr><tr><td>Suma y resta</td><td>Decimales</td></tr><tr><td>Multiplicación y división</td><td>Cifras significativas</td></tr></table></div>
+<div class="ojo"><b>Las constantes y los números exactos no se cuentan</b>Solo se miran las cifras de los datos medidos. No limitan las constantes, como g, c o π; tampoco un número que contaste, como 10 vueltas o 3 personas.</div>
+</section>
+
+<section class="slide" id="ejemplo3" data-t="Ejemplo para el cuaderno" data-sub="1">
+<p class="tema">Tema 3 · Multiplicación y división</p><h2>Ejemplo para copiar: dividir</h2>
+<div class="note"><h3>¿De qué material es la piedra?</h3>
+<p>Determino su masa: m = 48,6 g</p>
+<p>La sumerjo en la probeta. El agua sube: V = 18,0 mL</p>
+<p>Densidad = m / V</p>
+<p>48,6 / 18,0 = 2,7</p>
+<p>Los dos datos tienen 3 cifras. Agrego el cero.</p>
+<p class="r">Resultado: 2,70 g/mL</p>
+<p>&nbsp;</p>
+<h3>¿A qué velocidad camino?</h3>
+<p>Desplazamiento: Δx = 215 m</p>
+<p>Tiempo: Δt = 186 s</p>
+<p>v = Δx / Δt </p>
+<p>215 / 186 = 1,1559… m/s</p>
+<p>Los dos datos tienen 3 cifras.</p>
+<p class="r">Resultado: v = 1,16 m/s</p></div>
+<details class="try"><summary>Ahora vos: caminás a 1,25 m/s durante 2,4 s. ¿Cuánto te desplazás?</summary><p><span class="m">Δx = v · Δt = 1,25 · 2,4</span>. La calculadora muestra 3. El dato 2,4 tiene 2 cifras significativas, así que hay que escribir <b>3,0 m</b>.</p></details>
+</section>
+
+<section class="slide" id="quiz3" data-t="Cuestionario 3" data-sub="1" data-p="q3">
+<p class="tema">Tema 3 · Multiplicación y división</p><h2>¿Se entendió?</h2><div class="quiz" data-tema="3"></div></section>
+
+<section class="slide" id="potencias" data-t="4. Potencias de base 10">
+<p class="tema">Tema 4 · Potencias de base 10</p><h2>¿Cuántas fotos entran en el celular?</h2>
+<p>El celular tiene 128 GB libres y cada foto ocupa 4 MB. Esas letras que ves todos los días son potencias de 10.</p>
+<div class="tw"><table class="t"><tr><th>Lo que leés</th><th>Quiere decir</th><th>Potencia</th></tr>
+<tr><td>1 kB, kilo</td><td>mil bytes</td><td>10<sup>3</sup> bytes</td></tr><tr><td>1 MB, mega</td><td>un millón de bytes</td><td>10<sup>6</sup> bytes</td></tr><tr><td>1 GB, giga</td><td>mil millones de bytes</td><td>10<sup>9</sup> bytes</td></tr><tr><td>1 mL, mili</td><td>una milésima de litro</td><td>10<sup>−3</sup> L</td></tr><tr><td>1 mg, mili</td><td>una milésima de gramo</td><td>10<sup>−3</sup> g</td></tr></table></div>
+<div class="idea"><b>Para pensar</b>¿Entran cientos, miles o millones de fotos? Anotá tu estimación en el cuaderno. En el ejemplo de este tema hacemos la cuenta.</div>
+</section>
+
+<section class="slide" id="exponente" data-t="Qué significa el exponente" data-sub="1">
+<p class="tema">Tema 4 · Potencias de base 10</p><h2>Qué significa 10<sup>n</sup></h2>
+<p>El exponente dice cuántas veces multiplicamos o dividimos por 10.</p>
+<div class="tw"><table class="t"><tr><th>Potencia</th><th>Significa</th><th>Vale</th></tr>
+<tr><td>10<sup>3</sup></td><td>10 × 10 × 10</td><td>1000</td></tr><tr><td>10<sup>2</sup></td><td>10 × 10</td><td>100</td></tr><tr><td>10<sup>1</sup></td><td>10</td><td>10</td></tr><tr><td>10<sup>0</sup></td><td>por definición</td><td>1</td></tr><tr><td>10<sup>−1</sup></td><td>1 / 10</td><td>0,1</td></tr><tr><td>10<sup>−2</sup></td><td>1 / (10 × 10)</td><td>0,01</td></tr><tr><td>10<sup>−3</sup></td><td>1 / (10 × 10 × 10)</td><td>0,001</td></tr></table></div>
+<div class="ojo"><b>Exponente negativo no es número negativo</b>10<sup>−3</sup> L es un mililitro: poca agua, pero no «menos agua que nada».</div>
+</section>
+
+<section class="slide" id="coma" data-t="Mover la coma" data-sub="1">
+<p class="tema">Tema 4 · Potencias de base 10</p><h2>El exponente mueve la coma</h2>
+<p>Cambiá el exponente y mirá qué pasa con 4,5 gramos.</p>
+<div class="box exp nodesliza"><p class="pot" id="exp"></p><p class="val" id="exv" aria-live="polite"></p><p id="ext"></p><div class="par"><button class="btn" id="exm" aria-label="Bajar el exponente">Exponente −1</button><button class="btn" id="exM" aria-label="Subir el exponente">Exponente +1</button></div></div>
+<div class="idea"><b>Idea clave</b>Con exponente positivo la coma se corre hacia la derecha; con exponente negativo, hacia la izquierda. Se corre tantos lugares como indica el exponente.</div>
+</section>
+
+<section class="slide" id="operar" data-t="Operar con potencias" data-sub="1">
+<p class="tema">Tema 4 · Potencias de base 10</p><h2>Operar con potencias de 10</h2>
+<ul class="rules">
+<li><span class="n">10<sup>a</sup> · 10<sup>b</sup></span><span>Al multiplicar, se <b>suman</b> los exponentes.<br><span class="m">10<sup>5</sup> · 10<sup>−2</sup> = 10<sup>3</sup></span></span></li>
+<li><span class="n">10<sup>a</sup> / 10<sup>b</sup></span><span>Al dividir, se <b>restan</b> los exponentes.<br><span class="m">10<sup>4</sup> / 10<sup>−2</sup> = 10<sup>6</sup></span><br>porque <span class="m">4 − (−2) = 6</span></span></li>
+<li><span class="n">(10<sup>a</sup>)<sup>b</sup></span><span>Potencia de una potencia: se <b>multiplican</b> los exponentes.<br><span class="m">(10<sup>3</sup>)<sup>2</sup> = 10<sup>6</sup></span></span></li>
+</ul>
+<div class="ojo"><b>Con la suma no funciona</b>Un billete de 100 y uno de 1000 suman 1100. Por eso <span class="m">10<sup>2</sup> + 10<sup>3</sup></span> no es 10<sup>5</sup>.</div>
+</section>
+
+<section class="slide" id="ejemplo4" data-t="Ejemplo para el cuaderno" data-sub="1">
+<p class="tema">Tema 4 · Potencias de base 10</p><h2>Ejemplo para copiar al cuaderno</h2>
+<div class="note"><h3>Fotos de 4 MB en 128 GB libres</h3>
+<p>128 GB = 128 × 10<sup>9</sup> bytes</p>
+<p>4 MB = 4 × 10<sup>6</sup> bytes</p>
+<p>1) Divido los números: 128 / 4 = 32</p>
+<p>2) Resto los exponentes: 9 − 6 = 3</p>
+<p>3) Junto: 32 × 10<sup>3</sup>. La coma corre 3 lugares a la derecha.</p>
+<p class="r">Entran unas 32 000 fotos.</p>
+<p>&nbsp;</p>
+<h3>Un comprimido de 500 mg, en gramos</h3>
+<p>500 mg = 500 × 10<sup>−3</sup> g</p>
+<p>La coma corre 3 lugares a la izquierda.</p>
+<p class="r">500 mg = 0,5 g</p></div>
+<details class="try"><summary>Ahora vos: ¿cuántos vasos de 200 mL salen de un tanque de 10<sup>3</sup> L?</summary><p><span class="m">200 mL = 200 × 10<sup>−3</sup> L = 0,2 L</span>. Entonces 1000 / 0,2 = <b>5000 vasos</b>.</p></details>
+</section>
+
+<section class="slide" id="quiz4" data-t="Cuestionario 4" data-sub="1" data-p="q4">
+<p class="tema">Tema 4 · Potencias de base 10</p><h2>¿Se entendió?</h2><div class="quiz" data-tema="4"></div></section>
+
+<section class="slide" id="notacion" data-t="5. Notación científica">
+<p class="tema">Tema 5 · Notación científica</p><h2>Números con demasiados ceros</h2>
+<p>Intentá leer estos números en voz alta. ¿Cuántos ceros contaste? ¿Estás seguro?</p>
+<div class="box"><h3>Células de tu cuerpo</h3><p class="big">30 000 000 000 000</p><p>En notación científica: <b><span class="m">3,0 × 10<sup>13</sup></span></b></p></div>
+<div class="two"><div class="box"><h3>Personas en el mundo</h3><p class="big">8 100 000 000</p><p><b><span class="m">8,1 × 10<sup>9</sup></span></b></p></div><div class="box"><h3>Masa de un mosquito</h3><p class="big">0,0000025 kg</p><p><b><span class="m">2,5 × 10<sup>−6</sup> kg</span></b></p></div></div>
+<div class="idea"><b>Para qué sirve</b>No hay que contar ceros, no hay que copiarlos y se ve enseguida si algo es enorme o diminuto.</div>
+<p class="leg">Son valores aproximados.</p>
+</section>
+
+<section class="slide" id="partes" data-t="Las dos partes" data-sub="1">
+<p class="tema">Tema 5 · Notación científica</p><h2>La notación científica reúne todo</h2>
+<div class="box"><div class="partes"><span>3,0</span><span>×</span><span>10<sup>13</sup></span><small>coeficiente<br>de 1 a menos de 10</small><small></small><small>potencia de 10<br>con exponente entero</small></div></div>
+<ul class="rules txt">
+<li><span class="n">Tema 1</span><span>El coeficiente muestra <b>solo cifras significativas</b>. Aquí hay 2.</span></li>
+<li><span class="n">Tema 4</span><span>La potencia dice cuán grande o chico es el número.</span></li>
+<li><span class="n">Temas 2&nbsp;y&nbsp;3</span><span>Al operar, redondeás el coeficiente con las mismas reglas.</span></li>
+</ul>
+<div class="idea"><b>La duda del auto de 1500 kg, resuelta</b><span class="m">1,5 × 10<sup>3</sup> kg</span> tiene 2 cifras; <span class="m">1,50 × 10<sup>3</sup> kg</span> tiene 3; <span class="m">1,500 × 10<sup>3</sup> kg</span> tiene 4. Ahora se sabe qué se midió.</div>
+</section>
+
+<section class="slide" id="pasar" data-t="Pasar a notación científica" data-sub="1">
+<p class="tema">Tema 5 · Notación científica</p><h2>Cómo pasar un número</h2>
+<ol><li>Corré la coma hasta que quede <b>una sola cifra distinta de cero</b> delante de ella.</li><li>Contá cuántos lugares la corriste: ese es el exponente.</li><li>Poné el signo: positivo si el número era 10 o mayor; negativo si era menor que 1.</li></ol>
+<div class="two"><div class="box"><h3>Habitantes de Uruguay</h3><p class="big">3 500 000</p><p>La coma corre 6 lugares a la izquierda.</p><p class="big"><b><span class="m">3,5 × 10<sup>6</sup></span></b></p></div>
+<div class="box"><h3>Masa de un clip</h3><p class="big">0,00052 kg</p><p>La coma corre 4 lugares a la derecha.</p><p class="big"><b><span class="m">5,2 × 10<sup>−4</sup> kg</span></b></p></div></div>
+<p class="leg">En 3 500 000 tomamos los ceros finales como relleno: es un valor aproximado con 2 cifras significativas.</p>
+</section>
+
+<section class="slide" id="ejemplo5" data-t="Ejemplo: multiplicar" data-sub="1">
+<p class="tema">Tema 5 · Notación científica</p><h2>Ejemplo para copiar: multiplicar</h2>
+<p>¿Cuántos glóbulos rojos hay en tu sangre? En cada mm<sup>3</sup> hay unos <span class="m">5,0 × 10<sup>6</sup></span> y una persona tiene unos 5,0 L, que son <span class="m">5,0 × 10<sup>6</sup> mm<sup>3</sup></span>.</p>
+<div class="note"><p>1) Planteo: cantidad por mm<sup>3</sup> × volumen</p>
+<p style="padding-left:1.2rem">(5,0 × 10<sup>6</sup>) · (5,0 × 10<sup>6</sup>)</p>
+<p>2) Coeficientes: 5,0 · 5,0 = 25</p>
+<p>3) Potencias: 10<sup>6</sup> · 10<sup>6</sup> = 10<sup>12</sup></p>
+<p>4) Junto: 25 × 10<sup>12</sup></p>
+<p>5) 25 no es menor que 10. Corro la coma un lugar y sumo 1 al exponente: 2,5 × 10<sup>13</sup></p>
+<p>6) Cifras: los dos datos tienen 2 → el resultado va con 2</p>
+<p class="r">Resultado: 2,5 × 10<sup>13</sup> glóbulos rojos</p></div>
+<details class="try"><summary>Ahora vos: 1,5 × 10<sup>4</sup> granos de arena tienen una masa de 6,0 × 10<sup>−3</sup> kg. ¿Cuál es la masa de un grano?</summary><p>Coeficientes: 6,0 / 1,5 = 4. Potencias: −3 − 4 = −7. Los dos datos tienen 2 cifras: <b><span class="m">4,0 × 10<sup>−7</sup> kg</span></b>.</p></details>
+</section>
+
+<section class="slide" id="ejemplo5b" data-t="Ejemplo: sumar" data-sub="1">
+<p class="tema">Tema 5 · Notación científica</p><h2>Ejemplo para copiar: sumar</h2>
+<p>En el celular, las fotos ocupan <span class="m">3,45 × 10<sup>4</sup> MB</span> y los videos <span class="m">2,1 × 10<sup>3</sup> MB</span>. ¿Cuánto ocupan en total? Para sumar, las dos potencias tienen que ser <b>iguales</b>.</p>
+<div class="note"><h3>Sumar 3,45 × 10<sup>4</sup> MB + 2,1 × 10<sup>3</sup> MB</h3>
+<p>1) Paso el segundo a 10<sup>4</sup>. El exponente sube 1, la coma corre 1 a la izquierda:</p>
+<p style="padding-left:1.2rem">2,1 × 10<sup>3</sup> = 0,21 × 10<sup>4</sup></p>
+<p>2) Sumo coeficientes: 3,45 + 0,21 = 3,66</p>
+<p>3) Decimales: 2 y 2 → el resultado va con 2</p>
+<p class="r">Resultado: 3,66 × 10<sup>4</sup> MB</p></div>
+<details class="try"><summary>Ahora vos: un paquete de galletitas tiene 7,8 × 10<sup>−2</sup> kg y comés una de 5 × 10<sup>−3</sup> kg. ¿Cuánto queda?</summary><p><span class="m">5 × 10<sup>−3</sup> = 0,5 × 10<sup>−2</sup></span>. Entonces 7,8 − 0,5 = 7,3, con un decimal en ambos: <b><span class="m">7,3 × 10<sup>−2</sup> kg</span></b>.</p></details>
+</section>
+
+<section class="slide" id="quiz5" data-t="Cuestionario 5" data-sub="1" data-p="q5">
+<p class="tema">Tema 5 · Notación científica</p><h2>¿Se entendió?</h2><div class="quiz" data-tema="5"></div></section>
+
+<section class="slide" id="evaluacion" data-t="Evaluación general" data-p="ev">
+<p class="tema">Cierre</p><h2>Evaluación general</h2><div class="quiz" id="ev"></div></section>
+
+<section class="slide" id="resumen" data-t="Resumen">
+<p class="tema">Cierre</p><h2>Resumen para el cuaderno</h2>
+<div class="note"><p><b>Contar cifras:</b> los ceros de la izquierda no cuentan.</p><p><b>Sumar y restar:</b> manda el que tiene menos decimales.</p><p><b>Multiplicar y dividir:</b> manda el que tiene menos cifras significativas. Las constantes no se cuentan.</p><p><b>Potencias:</b> al multiplicar se suman los exponentes; al dividir se restan.</p><p><b>Notación científica:</b> coeficiente de 1 a menos de 10, por una potencia de 10.</p><p><b>Siempre:</b> redondeo una sola vez, al final.</p></div>
+<div class="box"><h3>Para seguir practicando</h3><p>En esta aplicación practicás con las teclas de la calculadora científica: paréntesis, x², EXP y Ans.</p><div class="row"><a class="btn p" href="https://eporleyuy-lgtm.github.io/Uso_Calculadora_Cient-fica/" target="_blank" rel="noopener">Uso de la calculadora científica</a></div></div>
+<p class="lic">Prof. Ernesto Medeiros · Material didáctico bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+</section>
+
+</main>
+<nav class="nav" aria-label="Diapositivas"><div class="bar"></div><button class="btn" id="ant">Anterior</button><span id="cont"></span><button class="btn p" id="sig">Siguiente</button></nav>
+<dialog id="idx" aria-label="Índice"><div class="dh"><h2>Índice</h2><button class="tb cerrar">Cerrar</button></div><div class="db"></div></dialog>
+<dialog id="guia" aria-label="Guía docente"><div class="dh"><h2>Guía docente</h2><button class="tb cerrar">Cerrar</button></div><div class="db guia">
+<p>Estimada colega, estimado colega:</p>
+<p>Este recurso nace de una escena que todos conocemos. El estudiante termina un problema, mira la calculadora y copia que camina a 1,155913978 m/s. La cuenta está bien, pero el número dice algo falso: que sabemos la velocidad con diez cifras. Más que enseñar una regla de redondeo, la idea es que comprendan que un número medido cuenta también hasta dónde pudimos medir.</p>
+<h3>Fundamentación y alcance del modelo</h3>
+<p>Una medida nunca es un número exacto: es el resultado de comparar una magnitud con un patrón, usando un instrumento y un procedimiento. Las cifras significativas son una forma sencilla de comunicar esa limitación. Por eso la secuencia empieza con una manzana en tres balanzas y no con una lista de normas sobre los ceros.</p>
+<p>Cada tema parte de una situación concreta y la regla aparece después, como respuesta a una pregunta que el estudiante ya se hizo: si la balanza del baño nota la masa del celular, qué fuerza neta mueve a un carrito, cuántas fotos entran en la memoria. Buscamos además variar las magnitudes, porque muchos llegan habiendo medido solo longitudes: aquí aparecen masa, volumen, temperatura, tiempo, densidad, velocidad, fuerza y memoria digital. En la multiplicación y la división retomamos relaciones del curso de quinto: fuerza neta y desplazamiento para multiplicar, densidad y velocidad para dividir. Son unidimensionales, así que trabajamos con módulos y no hace falta la notación vectorial. Los valores son verosímiles, pero lo mejor es reemplazarlos por los que mida tu grupo.</p>
+<p>Cuidamos especialmente la distinción entre masa y peso. Con la balanza se determina la <b>masa</b>, en kilogramos o gramos; el <b>peso</b> es una fuerza y su módulo se mide en Newton. En el habla cotidiana se usan como sinónimos, y por eso conviene no reforzar esa confusión en clase: en todo el material decimos «determinar la masa» y nunca «pesar». El peso aparece solo en una pregunta de la evaluación, calculado como m · g.</p>
+<p>Conviene tener presente, y decirlo en clase cuando el grupo esté en condiciones, que las reglas de propagación que presentamos son una <b>aproximación</b>. Contar cifras no reemplaza el tratamiento de la incertidumbre: 1,0 y 9,9 tienen dos cifras, pero una unidad en la última posición representa cerca del 10 % en el primer caso y del 1 % en el segundo. Si más adelante trabajan con incertidumbre absoluta y relativa, estas reglas quedan como una primera versión, útil y rápida.</p>
+<p>También hay decisiones de convención. Cuando la cifra descartada es 5 redondeamos hacia arriba, que es lo habitual en el aula; otros textos usan el redondeo al par. Las preguntas se eligieron de modo que ambos criterios den la misma respuesta. Los ceros finales de un entero, como en 1500, se presentan como un caso ambiguo, y esa ambigüedad es justamente la que da sentido a la notación científica en el último tema.</p>
+<p>Las constantes, como g, c o π, no se cuentan al decidir las cifras del resultado: mandan solo los datos medidos. Por eso el peso de un cuerpo de 2,60 kg se escribe con 3 cifras, aunque se use g = 9,8 m/s<sup>2</sup>.</p>
+<h3>Atención a la diversidad con el Diseño Universal para el Aprendizaje</h3>
+<ul><li><b>Múltiples formas de representación.</b> Cada idea aparece de más de una manera: las pantallas de las balanzas, la probeta, las cifras marcadas con color y también con distinto tipo de línea, la suma en columnas con signos de pregunta donde no hay dato, la tabla de potencias y el explorador que mueve la coma. El modo oscuro y el texto grande ayudan a quienes leen con dificultad en pantalla.</li>
+<li><b>Múltiples formas de acción y expresión.</b> El celular se usa para leer y verificar; el cuaderno, para resolver. Las hojas renglonadas indican qué conviene copiar, y cada una termina con un ejercicio cuya respuesta está plegada. Vale la pena habilitar también la explicación oral entre pares o el uso de una tira de papel cuadriculado para correr la coma.</li>
+<li><b>Múltiples formas de implicación.</b> Los cuestionarios admiten nuevos intentos y cada opción equivocada recibe una devolución que nombra el error probable. El puntaje cuenta los aciertos al primer intento, para que el estudiante decida con honestidad si necesita repasar. Se puede entrar a cualquier tema desde el índice, de modo que cada uno avance a su ritmo.</li></ul>
+<h3>Errores frecuentes y cómo intervenir</h3>
+<ul><li><b>Usar peso como sinónimo de masa.</b> Preguntá qué unidad muestra la balanza y en qué unidad se mide una fuerza. Si el resultado está en kilogramos, es una masa.</li>
+<li><b>Creer que más cifras es mejor medida.</b> Preguntá: ¿con qué instrumento se midió ese último dígito? Si nadie puede nombrarlo, la cifra sobra.</li>
+<li><b>Confundir decimales con cifras significativas.</b> Es el error más persistente, y aparece al mezclar las dos reglas. Ayuda pedir que digan en voz alta la operación antes de redondear: «es una suma, miro los decimales».</li>
+<li><b>Descartar los ceros finales.</b> La calculadora muestra 6 donde corresponde 6,0. Pedí que comparen qué informan dos balanzas que marcan 5 g y 5,00 g.</li>
+<li><b>Redondear en cada paso.</b> Proponé resolver el mismo problema de las dos maneras y comparar los resultados.</li>
+<li><b>Leer 10<sup>−3</sup> como un número negativo.</b> La tabla descendente permite ver que en cada renglón se divide entre 10 y que nunca se cruza el cero.</li>
+<li><b>Sumar exponentes en una suma.</b> Pensar en un billete de 100 y otro de 1000 suele alcanzar para que ellos mismos descarten 10<sup>5</sup>.</li></ul>
+<h3>Sugerencia de secuencia</h3>
+<p>Los tiempos son orientativos. Dependen del turno, del grupo y de cuánto recuerden de potencias.</p>
+<p><b>Hora simple, unos 40 minutos.</b> No alcanza para todo el recorrido, y conviene no forzarlo. Una posibilidad es abrir determinando la masa del mismo objeto con dos balanzas distintas y discutir los resultados (10 minutos), trabajar el tema 1 con su ejemplo y cuestionario (20 minutos) y cerrar con una puesta en común sobre los ceros (10 minutos). Los temas 2 y 3 pueden ocupar otra hora simple, y los temas 4 y 5, una o dos más.</p>
+<p><b>Hora doble o módulo, unos 80 minutos.</b> Se pueden recorrer los temas 1, 2 y 3 alternando lectura, cuaderno y cuestionario (60 minutos), y dejar el cierre para que cada equipo invente un cálculo con datos medidos por ellos y lo intercambie con otro equipo (20 minutos). En un segundo módulo van los temas 4 y 5 y la evaluación general.</p>
+<h3>Sobre los cuestionarios y la evaluación</h3>
+<p>La evaluación general sortea 10 preguntas de un banco de 15, dos por tema, así que dos compañeros sentados juntos pueden recibir preguntas distintas. Está pensada como autoevaluación: el resultado queda guardado solo en el teléfono del estudiante y no se envía a ninguna planilla. Si querés usarla como registro, podés pedir que copien en el cuaderno su calificación, una pregunta que hayan errado y la explicación de por qué.</p>
+<p>Ojalá te sirva como punto de partida y lo adaptes a tu grupo.</p>
+
+</div></dialog>
+<script>
+const CLAVE='cifras-nc-';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const guardar=(k,v)=>{try{localStorage.setItem(CLAVE+k,JSON.stringify(v))}catch(e){}};
+const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(CLAVE+k))??d}catch(e){return d}};
+const mezclar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const slides=$$('.slide');let actual=0;const puntos=leer('puntos',{});
+
+/* ---------- Navegación ---------- */
+function ir(i,foco=true){
+  actual=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===actual));
+  $('main').scrollTop=0;
+  $('#cont').textContent=`${actual+1} / ${slides.length}`;
+  $('.bar').style.width=100*(actual+1)/slides.length+'%';
+  $('#ant').disabled=actual===0;$('#sig').disabled=actual===slides.length-1;
+  history.replaceState(null,'','#'+slides[actual].id);
+  if(foco){const h=$('h1,h2',slides[actual]);h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+const irA=id=>{const i=slides.findIndex(s=>s.id===id);if(i>=0)ir(i)};
+$('#ant').onclick=()=>ir(actual-1);$('#sig').onclick=()=>ir(actual+1);
+addEventListener('hashchange',()=>irA(location.hash.slice(1)));
+addEventListener('keydown',e=>{
+  if($('dialog[open]')||e.target.closest('input,textarea')||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();ir(actual+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();ir(actual-1)}
+});
+let tx=null,ty=0;
+$('main').addEventListener('touchstart',e=>{tx=e.touches.length===1&&!e.target.closest('.nodesliza,.tw')?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
+$('main').addEventListener('touchend',e=>{
+  if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+  if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))ir(actual+(dx<0?1:-1));
+},{passive:true});
+
+/* ---------- Índice, tema y guía ---------- */
+function indice(){
+  $('#idx .db').innerHTML=slides.map((s,i)=>{const p=puntos[s.dataset.p];
+    return `<button class="go ${s.dataset.sub?'sub':''}" data-i="${i}" ${i===actual?'aria-current="true"':''}>${s.dataset.t}${p?`<span class="pt">${p}</span>`:''}</button>`}).join('');
+}
+$('#bidx').onclick=()=>{indice();$('#idx').showModal();$('#idx [aria-current]')?.scrollIntoView({block:'center'})};
+$('#idx').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){$('#idx').close();ir(+b.dataset.i)}});
+$('#bguia').onclick=()=>{$('#guia').showModal();$('#guia').scrollTop=0};
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.cerrar'))d.close()}));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b)irA(b.dataset.ir)});
+function tema(o){document.body.classList.toggle('dark',o);$('#btema').innerHTML=o?'☀<span class="w"> Modo claro</span>':'☾<span class="w"> Modo oscuro</span>';$('#btema').setAttribute('aria-label',o?'Pasar a modo claro':'Pasar a modo oscuro')}
+$('#btema').onclick=()=>{const o=!document.body.classList.contains('dark');tema(o);guardar('oscuro',o)};
+tema(leer('oscuro',false));
+
+/* ---------- Preguntas ----------
+   En cada pregunta, la primera opción es la correcta. */
+const TEMAS={
+1:{nombre:'Cifras significativas',inicio:'cifras',preguntas:[
+['Un alfajor chico tiene una masa de 0,0340 kg. ¿Cuántas cifras significativas tiene esa medida?',[['3','Son el 3; el 4 y el cero final, que está a la derecha de la coma y sí cuenta.'],['2','El cero final está a la derecha de la coma: alguien lo midió, así que cuenta.'],['4','Contaste el cero que sigue a la coma. Está a la izquierda del 3 y solo ubica la coma.'],['5','Contaste todas las cifras. Los ceros de la izquierda no cuentan.']]],
+['En la cocina se determinó la masa de cuatro alimentos. ¿Cuál medida tiene 4 cifras significativas?',[['20,05 kg','Los ceros que están entre otras cifras cuentan: 2; 0; 0 y 5.'],['0,025 kg','Los ceros de la izquierda no cuentan. Tiene 2.'],['2,50 kg','El cero final cuenta, pero en total son 3.'],['0,0205 kg','El cero del medio cuenta y los de la izquierda no. Tiene 3.']]],
+['Una app de bicicleta muestra 7,846 m/s. Redondeá a 2 cifras significativas.',[['7,8 m/s','La primera cifra que se descarta es 4, así que el 8 no cambia.'],['7,9 m/s','Redondeaste de a pasos (7,85 y después 7,9). Se mira solo la primera cifra descartada.'],['7,85 m/s','Ese resultado tiene 3 cifras.'],['8 m/s','Ese resultado tiene una sola cifra.']]],
+['Una balanza muestra 5,00 g. ¿Qué informan los dos ceros?',[['Que se midió hasta la centésima de gramo','Por eso 5,00 g tiene 3 cifras significativas.'],['Nada: es lo mismo escribir 5 g','Como número valen igual, pero 5 g no dice nada sobre décimas ni centésimas.'],['Que la medida tiene una sola cifra significativa','Los ceros finales a la derecha de la coma cuentan.'],['Que la balanza no tiene error','Toda medida tiene incertidumbre. Los ceros indican hasta dónde se midió.']]]]},
+2:{nombre:'Suma y resta',inicio:'suma',preguntas:[
+['Al sumar o restar medidas, ¿qué se mira para redondear?',[['Cuál tiene menos decimales','El resultado llega hasta la posición que conocemos en todos los datos.'],['Cuál tiene menos cifras significativas','Esa es la regla para multiplicar y dividir.'],['Cuál es la medida más grande','El tamaño de la medida no decide el redondeo.'],['Cuál tiene más decimales','Al revés: limita el dato que menos decimales tiene.']]],
+['En la feria comprás 2,5 kg de papas y 1,23 kg de tomates. ¿Cuál es la masa total?',[['3,7 kg','La cuenta da 3,73. El dato 2,5 tiene un decimal, así que el resultado lleva uno.'],['3,73 kg','Esa es la cuenta completa. Falta redondear según el dato 2,5.'],['4 kg','Redondeaste de más: se puede conservar un decimal.'],['3,8 kg','La cifra que se descarta es 3, menor que 5: el 7 no cambia.']]],
+['La masa de una garrafa era 26,40 kg y ahora es 20,4 kg. ¿Qué masa de gas se usó?',[['6,0 kg','El dato 20,4 tiene un decimal. El cero se escribe porque es una cifra conocida.'],['6 kg','La calculadora muestra 6, pero corresponde un decimal.'],['6,00 kg','El dato 20,4 no llega a las centésimas.'],['6,4 kg','Revisá la resta: 26,40 − 20,4.']]],
+['En el laboratorio, un vaso de 150,2 g recibe 0,035 g de sal. ¿Cuál es la masa total?',[['150,2 g','La cuenta da 150,235 y el vaso se midió con un decimal. El agregado queda por debajo de lo que medimos.'],['150,235 g','El vaso se conoce solo hasta los décimos.'],['150,24 g','Corresponde un decimal, no dos.'],['150 g','Se puede conservar un decimal.']]]]},
+3:{nombre:'Multiplicación y división',inicio:'producto',preguntas:[
+['Una mochila de 2,5 kg se mueve con una aceleración de 3,43 m/s<sup>2</sup>. ¿Cuál es el módulo de la fuerza neta?',[['8,6 N','La cuenta da 8,575. El dato 2,5 tiene 2 cifras, así que el resultado lleva 2.'],['8,575 N','Esa es la cuenta completa. Falta redondear.'],['8,58 N','Tiene 3 cifras y el dato 2,5 tiene solo 2.'],['9 N','Corresponden 2 cifras y ahí hay una.']]],
+['Una ciclista recorre 45,0 m en 12 s. ¿Cuál es su velocidad media?',[['3,8 m/s','La cuenta da 3,75 y el dato 12 s tiene 2 cifras.'],['3,75 m/s','El dato 12 s tiene 2 cifras y ahí hay 3.'],['4 m/s','Corresponden 2 cifras y ahí hay una.'],['3,750 m/s','Agregar ceros no mejora la medida.']]],
+['Una hamaca va y vuelve 10 veces en 24,32 s, medidos con el celular. ¿Cuánto dura cada ida y vuelta?',[['2,432 s','El 10 se contó: es exacto y no limita. Mandan las 4 cifras de 24,32.'],['2,4 s','Trataste al 10 como una medida de 2 cifras, pero es un número exacto.'],['2 s','El 10 no es una medida, así que no limita.'],['243,2 s','Hay que dividir entre 10, no multiplicar.']]],
+['Un trozo de aluminio de 27,0 g ocupa 10,0 cm<sup>3</sup>. ¿Cuál es su densidad?',[['2,70 g/cm<sup>3</sup>','Los dos datos tienen 3 cifras, así que se escribe el cero final.'],['2,7 g/cm<sup>3</sup>','La calculadora muestra eso, pero corresponden 3 cifras.'],['3 g/cm<sup>3</sup>','Corresponden 3 cifras y ahí hay una.'],['2,700 g/cm<sup>3</sup>','Ahí hay 4 cifras y los datos tienen 3.']]]]},
+4:{nombre:'Potencias de base 10',inicio:'potencias',preguntas:[
+['Un mililitro es 10<sup>−3</sup> L. ¿Cuánto es, sin potencias?',[['0,001 L','Es 1 dividido entre 1000: una milésima.'],['−1000 L','El exponente negativo indica división, no un número negativo.'],['−0,001 L','Las potencias de 10 siempre son positivas.'],['0,0001 L','Eso es 10<sup>−4</sup>.']]],
+['Un grano de arroz tiene una masa de unos 10<sup>−2</sup> g. ¿Qué masa tienen 10<sup>5</sup> granos?',[['10<sup>3</sup> g','Se suman los exponentes: 5 + (−2) = 3.'],['10<sup>7</sup> g','Restaste los exponentes. En el producto se suman: 5 + (−2).'],['10<sup>−10</sup> g','Multiplicaste los exponentes. En el producto se suman.'],['100<sup>3</sup> g','La base sigue siendo 10.']]],
+['¿Cuántas gotitas de 10<sup>−2</sup> mL salen de un bidón con 10<sup>4</sup> mL de agua?',[['10<sup>6</sup>','Se restan los exponentes: 4 − (−2) = 6.'],['10<sup>2</sup>','Cuidado con el signo: restar −2 es sumar 2.'],['10<sup>−8</sup>','Multiplicaste los exponentes. En el cociente se restan.'],['10<sup>−2</sup>','Al dividir se resta el exponente de abajo: 4 − (−2).']]],
+['Un sobre de jugo tiene 3,2 × 10<sup>−2</sup> kg de polvo. Es lo mismo que',[['0,032 kg','La coma se corre 2 lugares hacia la izquierda.'],['320 kg','Con exponente negativo la coma va hacia la izquierda.'],['0,0032 kg','La coma se corrió 3 lugares y el exponente indica 2.'],['−320 kg','El exponente negativo no cambia el signo del número.']]]]},
+5:{nombre:'Notación científica',inicio:'notacion',preguntas:[
+['¿Cuál está bien escrito en notación científica?',[['6,4 × 10<sup>6</sup>','El coeficiente está entre 1 y 10, y la potencia es de base 10.'],['64 × 10<sup>5</sup>','Vale lo mismo, pero el coeficiente tiene que ser menor que 10.'],['0,64 × 10<sup>7</sup>','Vale lo mismo, pero el coeficiente tiene que ser 1 o mayor.'],['6,4 × 6<sup>10</sup>','La base tiene que ser 10.']]],
+['Un comprimido tiene 0,00032 kg de medicamento. En notación científica es',[['3,2 × 10<sup>−4</sup> kg','La coma corre 4 lugares a la derecha y el número es menor que 1.'],['3,2 × 10<sup>4</sup> kg','Eso es 32 000 kg. Un número menor que 1 lleva exponente negativo.'],['3,2 × 10<sup>−3</sup> kg','Volvé a contar los lugares: de 0,00032 a 3,2.'],['32 × 10<sup>−5</sup> kg','Vale lo mismo, pero el coeficiente tiene que ser menor que 10.']]],
+['La masa de un auto, 1500 kg, se midió con 3 cifras significativas. ¿Cómo se escribe?',[['1,50 × 10<sup>3</sup> kg','El coeficiente 1,50 muestra las 3 cifras.'],['1,5 × 10<sup>3</sup> kg','Ahí se ven solo 2 cifras.'],['1,500 × 10<sup>3</sup> kg','Ahí se ven 4 cifras.'],['15,0 × 10<sup>2</sup> kg','Tiene 3 cifras, pero el coeficiente tiene que ser menor que 10.']]],
+['Un depósito guarda 3,0 × 10<sup>8</sup> semillas de sésamo de 2,0 × 10<sup>−3</sup> g cada una. ¿Cuál es la masa total?',[['6,0 × 10<sup>5</sup> g','3,0 · 2,0 = 6,0 y 8 + (−3) = 5. Van 2 cifras.'],['6,0 × 10<sup>11</sup> g','Los exponentes se suman con su signo: 8 + (−3).'],['5,0 × 10<sup>5</sup> g','Los coeficientes se multiplican, no se suman.'],['6 × 10<sup>5</sup> g','Los datos tienen 2 cifras: hay que escribir 6,0.']]],
+['Un camión de 5,2 × 10<sup>3</sup> kg lleva una carga de 3 × 10<sup>2</sup> kg. ¿Cuál es la masa total?',[['5,5 × 10<sup>3</sup> kg','3 × 10<sup>2</sup> = 0,3 × 10<sup>3</sup>. Entonces 5,2 + 0,3 = 5,5.'],['8,2 × 10<sup>5</sup> kg','Primero hay que igualar las potencias. En la suma no se suman los exponentes.'],['8,2 × 10<sup>3</sup> kg','Sumaste los coeficientes sin igualar las potencias.'],['5,23 × 10<sup>3</sup> kg','3 × 10<sup>2</sup> es 0,3 × 10<sup>3</sup>; no es 0,03 × 10<sup>3</sup>.']]]]}
+};
+/* Banco de la evaluación general: se sortean 2 de cada tema */
+const BANCO={
+1:[
+['Una lapicera tiene una masa de 0,00608 kg. ¿Cuántas cifras significativas tiene esa medida?',[['3','Cuentan 6; 0 y 8. Los ceros de la izquierda no.'],['2','El cero que está entre el 6 y el 8 cuenta.'],['5','Los ceros de la izquierda solo ubican la coma.'],['6','Los ceros de la izquierda solo ubican la coma.']]],
+['Una botella tiene 1,996 L de refresco. Redondeá a 3 cifras significativas.',[['2,00 L','El 6 hace subir al 9 y se lleva 1 dos veces. Los ceros se escriben para mostrar 3 cifras.'],['2 L','Ahí hay una sola cifra.'],['1,99 L','La cifra descartada es 6: hay que subir.'],['2,0 L','Ahí hay 2 cifras.']]],
+['Determinamos la masa de varias frutas con distintas balanzas. ¿En cuál par las dos medidas tienen la misma cantidad de cifras significativas?',[['0,45 kg y 4,5 kg','Las dos tienen 2. El cero de la izquierda no cuenta.'],['0,45 kg y 0,450 kg','La primera tiene 2 y la segunda 3.'],['4,5 kg y 4,05 kg','La primera tiene 2 y la segunda 3.'],['45,0 kg y 0,45 kg','La primera tiene 3 y la segunda 2.']]]],
+2:[
+['Un tanque tiene 23,47 L de agua y le agregás 1,2 L. ¿Cuánta agua hay ahora?',[['24,7 L','La cuenta da 24,67 y va con un decimal, como 1,2.'],['24,67 L','Falta redondear a un decimal.'],['24,6 L','La cifra descartada es 7: el 6 sube a 7.'],['25 L','Se puede conservar un decimal.']]],
+['Una gota de alcohol se evapora sobre la balanza: antes marcaba 10,00 g y después 9,98 g. ¿Qué masa se evaporó?',[['0,02 g','Los dos datos tienen 2 decimales, y el resultado también.'],['0,0200 g','Los datos no llegan más allá de las centésimas.'],['0,020 g','Los datos no llegan a las milésimas.'],['0,0 g','Los datos permiten 2 decimales.']]],
+['Las masas de tres sandías son 3,0 kg; 4,25 kg y 5,125 kg. ¿Cuál es la masa total?',[['12,4 kg','La suma da 12,375. El dato 3,0 tiene un decimal.'],['12,375 kg','Falta redondear según el dato 3,0.'],['12,38 kg','Corresponde un decimal, como en 3,0.'],['12 kg','Se usa la regla de los decimales, no la de las cifras significativas.']]]],
+3:[
+['Un patín se mueve a 6,2 m/s durante 0,35 s. ¿Cuál es su desplazamiento?',[['2,2 m','La cuenta da 2,17 y los dos datos tienen 2 cifras.'],['2,17 m','Ahí hay 3 cifras y los datos tienen 2.'],['2 m','Corresponden 2 cifras.'],['2,170 m','Ahí hay 4 cifras y los datos tienen 2.']]],
+['Un auto se desplaza 250,0 m en línea recta en 8,1 s. ¿Cuál es su velocidad media?',[['31 m/s','La cuenta da 30,86… y el dato 8,1 tiene 2 cifras.'],['30,9 m/s','Ahí hay 3 cifras. Usaste la regla de los decimales.'],['30,86 m/s','Ahí hay 4 cifras y el dato 8,1 tiene 2.'],['30 m/s','La cifra descartada es 8: hay que subir.']]],
+['Una mochila de 2,60 kg está en un lugar donde g = 9,8 m/s<sup>2</sup>. ¿Cuál es el módulo de su peso?',[['25,5 N','La cuenta da 25,48. La masa tiene 3 cifras; g es una constante y sus cifras no se cuentan.'],['25,48 N','Falta redondear a 3 cifras, las que tiene la masa.'],['25 N','Contaste las cifras de g. Es una constante, así que no limita: mandan las 3 cifras de la masa.'],['25,4 N','La cifra descartada es 8: hay que subir.']]]],
+4:[
+['¿Cuánto vale 10<sup>0</sup>?',[['1','Por ejemplo, 10<sup>3</sup> / 10<sup>3</sup> = 10<sup>0</sup>, y un número dividido entre sí mismo da 1.'],['0','El exponente 0 no hace cero a la potencia.'],['10','Eso es 10<sup>1</sup>.'],['No se puede calcular','Se puede: 10<sup>0</sup> vale 1.']]],
+['Un megabyte es mil veces mil bytes: (10<sup>3</sup>)<sup>2</sup>. ¿Cuánto da?',[['10<sup>6</sup>','En la potencia de una potencia se multiplican los exponentes.'],['10<sup>5</sup>','Sumaste los exponentes. Aquí se multiplican.'],['10<sup>9</sup>','Elevaste 3 al cuadrado. Los exponentes se multiplican: 3 · 2.'],['20<sup>3</sup>','La base sigue siendo 10.']]],
+['Un frasquito de perfume tiene 47 mL, o sea 47 × 10<sup>−3</sup> L. Sin potencias es',[['0,047 L','La coma corre 3 lugares a la izquierda desde 47,0.'],['0,0047 L','La coma se corrió 4 lugares.'],['47 000 L','Con exponente negativo el número se hace más chico.'],['0,47 L','La coma se corrió 2 lugares.']]]],
+5:[
+['Una ciudad tiene 6 370 000 habitantes, dato con 3 cifras significativas. En notación científica es',[['6,37 × 10<sup>6</sup>','La coma corre 6 lugares a la izquierda.'],['637 × 10<sup>4</sup>','El coeficiente tiene que ser menor que 10.'],['6,37 × 10<sup>4</sup>','Contaste los ceros. Hay que contar los lugares que corre la coma.'],['6,37 × 10<sup>−6</sup>','Un número grande lleva exponente positivo.']]],
+['En 2,0 × 10<sup>−2</sup> L de agua hay disueltos 8,0 × 10<sup>−6</sup> kg de sal. ¿Cuántos kilogramos hay por litro?',[['4,0 × 10<sup>−4</sup> kg/L','8,0 / 2,0 = 4,0 y −6 − (−2) = −4.'],['4,0 × 10<sup>−8</sup> kg/L','Al dividir se restan los exponentes: −6 − (−2).'],['4,0 × 10<sup>4</sup> kg/L','Revisá el signo: −6 + 2 = −4.'],['6,0 × 10<sup>−4</sup> kg/L','Los coeficientes se dividen, no se restan.']]],
+['Una fábrica hace 4,0 × 10<sup>5</sup> tornillos por día. ¿Cuántos hace en 5,0 × 10<sup>3</sup> días?',[['2,0 × 10<sup>9</sup>','Da 20 × 10<sup>8</sup>. Al correr la coma un lugar, el exponente sube a 9.'],['20 × 10<sup>8</sup>','Falta un paso: el coeficiente tiene que ser menor que 10.'],['2,0 × 10<sup>8</sup>','Al pasar de 20 a 2,0 el exponente sube 1.'],['2,0 × 10<sup>7</sup>','Al pasar de 20 a 2,0 el exponente sube, no baja.']]]]
+};
+
+/* ---------- Cuestionario de cada tema ----------
+   Cada pregunta es [enunciado, [opciones]]. Cada opción es [texto, devolución]
+   y la PRIMERA opción es siempre la correcta (se mezclan al mostrarlas). */
+function cuestionario(caja){
+  const n=caja.dataset.tema,qs=TEMAS[n].preguntas;let i=0,bien=0;
+  const pinta=()=>{
+    if(i===qs.length)return fin();
+    const [q,ops]=qs[i];let primera=true;
+    caja.innerHTML=`<div class="pr"><span>Pregunta ${i+1} de ${qs.length}</span><span>Bien al primer intento: ${bien}</span></div><p class="q">${q}</p><div class="ops">${mezclar(ops.map((o,k)=>k)).map(k=>`<button class="op" data-k="${k}">${ops[k][0]}</button>`).join('')}</div><div class="dev" aria-live="polite"></div>`;
+    $$('.op',caja).forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k,ok=k===0;b.classList.add(ok?'ok':'no');b.disabled=true;
+      if(ok){if(primera)bien++;$$('.op',caja).forEach(x=>x.disabled=true)}
+      primera=false;
+      $('.dev',caja).innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'¡Correcto!':'Todavía no.'}</b> ${ops[k][1]}${ok?'':' Probá con otra opción.'}</div>${ok?`<div class="row"><button class="btn p">${i+1<qs.length?'Siguiente pregunta':'Ver resultado'}</button></div>`:''}`;
+      if(ok){$('.dev .btn',caja).onclick=()=>{i++;pinta()};$('.dev',caja).scrollIntoView({block:'nearest'})}
+    });
+  };
+  const fin=()=>{
+    puntos['q'+n]=`${bien}/${qs.length}`;guardar('puntos',puntos);
+    const listo=bien>=qs.length-1;
+    caja.innerHTML=`<div class="box"><p class="nota">${bien} de ${qs.length}</p><p>respuestas correctas al primer intento.</p><p>${listo?'Entendiste este tema. Podés seguir con el próximo.':'Conviene repasar la regla y el ejemplo del cuaderno, y después volver a intentarlo.'}</p><div class="row"><button class="btn ${listo?'':'p'}" data-ir="${TEMAS[n].inicio}">Repasar el tema</button><button class="btn otra">Repetir</button>${listo?'<button class="btn p sigue">Seguir</button>':''}</div></div>`;
+    $('.otra',caja).onclick=()=>{i=bien=0;pinta()};if(listo)$('.sigue',caja).onclick=()=>ir(actual+1);
+  };
+  pinta();
+}
+$$('.quiz[data-tema]').forEach(cuestionario);
+
+/* ---------- Evaluación general: 2 preguntas al azar de cada tema ---------- */
+const EV=$('#ev');let ev=[],ei=0;
+function evInicio(){
+  EV.innerHTML=`<div class="box"><p>Son <b>10 preguntas</b>, dos de cada tema, y cada una vale 1 punto. Tené a mano el cuaderno para hacer las cuentas.</p><p>Las correcciones aparecen al final. Mientras tanto podés volver atrás y cambiar una respuesta.</p><div class="row"><button class="btn p">Empezar</button></div></div>${puntos.ev?`<p class="leg">Tu última calificación: ${puntos.ev}</p>`:''}`;
+  $('.btn',EV).onclick=()=>{ev=Object.keys(TEMAS).flatMap(t=>mezclar(BANCO[t]).slice(0,2).map(p=>({t,q:p[0],ops:p[1],orden:mezclar(p[1].map((o,k)=>k)),r:null})));ei=0;evPinta()};
+}
+function evPinta(){
+  const p=ev[ei],ult=ei===ev.length-1;
+  EV.innerHTML=`<div class="pr"><span>Pregunta ${ei+1} de ${ev.length}</span><span>${TEMAS[p.t].nombre}</span></div><p class="q">${p.q}</p><div class="ops" role="radiogroup" aria-label="Opciones">${p.orden.map(k=>`<button class="op ${p.r===k?'sel':''}" role="radio" aria-checked="${p.r===k}" data-k="${k}">${p.ops[k][0]}</button>`).join('')}</div><div class="row"><button class="btn atras" ${ei?'':'disabled'}>Pregunta anterior</button><button class="btn p sigue" ${p.r===null?'disabled':''}>${ult?'Terminar y corregir':'Pregunta siguiente'}</button></div>`;
+  $$('.op',EV).forEach(b=>b.onclick=()=>{p.r=+b.dataset.k;$$('.op',EV).forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});$('.sigue',EV).disabled=false});
+  $('.atras',EV).onclick=()=>{ei--;evPinta()};
+  $('.sigue',EV).onclick=()=>{if(ult)evFin();else{ei++;evPinta()}};
+}
+function evFin(){
+  const nota=ev.filter(p=>p.r===0).length;puntos.ev=`${nota}/10`;guardar('puntos',puntos);
+  const flojos=Object.keys(TEMAS).filter(t=>ev.some(p=>p.t===t&&p.r!==0));
+  EV.innerHTML=`<div class="box"><p class="nota">${nota} / 10</p><p>${nota===10?'Todo correcto. Dominás los cinco temas.':nota>=7?'Muy buen trabajo. Mirá abajo qué te faltó ajustar.':'Hay temas para repasar antes de un nuevo intento.'}</p>${flojos.length?`<p><b>Para repasar:</b></p><div class="row">${flojos.map(t=>`<button class="btn" data-ir="${TEMAS[t].inicio}">${TEMAS[t].nombre}</button>`).join('')}</div>`:''}<div class="row"><button class="btn p otra">Nuevo intento</button></div></div><div class="box"><h3>Corrección</h3><ol class="rev">${ev.map(p=>`<li>${p.q}<br>${p.r===0?`<b>✓ ${p.ops[0][0]}</b>`:`<span class="mal">✗ Elegiste ${p.ops[p.r][0]}.</span> ${p.ops[p.r][1]}<br><b>Respuesta: ${p.ops[0][0]}.</b> ${p.ops[0][1]}`}</li>`).join('')}</ol></div>`;
+  $('.otra',EV).onclick=evInicio;$('main').scrollTop=0;
+}
+evInicio();
+
+/* ---------- Explorador de potencias ---------- */
+let en=0;
+function explora(){
+  let s;if(en>=0){const d='45'.padEnd(en+1,'0');s=d.slice(0,en+1)+(d.length>en+1?','+d.slice(en+1):'')}else s='0,'+'0'.repeat(-en-1)+'45';
+  const [a,b]=s.split(',');const g=a.replace(/\B(?=(\d{3})+$)/g,'\u202f');
+  $('#exv').textContent=g+(b?','+b:'')+' g';$('#exp').innerHTML=`4,5 × 10<sup>${String(en).replace('-','−')}</sup> g`;
+  $('#ext').textContent=en===0?'10 elevado a 0 vale 1: el número no cambia.':`La coma se corrió ${Math.abs(en)} ${Math.abs(en)===1?'lugar':'lugares'} hacia la ${en>0?'derecha: el número es más grande.':'izquierda: el número es más chico.'}`;
+  $('#exm').disabled=en===-6;$('#exM').disabled=en===6;
+}
+$('#exm').onclick=()=>{en--;explora()};$('#exM').onclick=()=>{en++;explora()};explora();
+
+irA(location.hash.slice(1));if(!actual)ir(0,false);
+</script>
+</body>
+</html>
